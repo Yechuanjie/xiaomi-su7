@@ -41,6 +41,7 @@ yarn preview
 
 ## 素材来源
 
+- 小米 SU7 车模由 Sketchfab 用户 `s1657270997` 发布，采用 CC BY 4.0 许可。本项目使用 alphardex 的 `su7-replica` 中经过 Meshopt 压缩并配有 WebP 贴图的 glTF 版本，资源位于 `public/models/mesh/`。 [原始模型](https://sketchfab.com/3d-models/su7-7296a91633d74c6eb113010e2ed75eda) · [模型作者](https://sketchfab.com/s1657270997) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [上游资源](https://github.com/alphardex/su7-replica/tree/master/public/mesh)
 - 天空摄影来自 Poly Haven。 [Kloppenheim 06 (Pure Sky)](https://polyhaven.com/a/kloppenheim_06_puresky)、[Kloppenheim 05 (Pure Sky)](https://polyhaven.com/a/kloppenheim_05_puresky)、[Qwantani Moonrise (Pure Sky)](https://polyhaven.com/a/qwantani_moonrise_puresky)
 - 路面、草地和岩石贴图来自 Poly Haven，使用 CC0 许可。 [Worn Asphalt](https://polyhaven.com/a/worn_asphalt)、[Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock)、[Coast Land Rocks 01](https://polyhaven.com/a/coast_land_rocks_01)
 - This work is based on "Realistic Palm Tree 4 Free" (https://sketchfab.com/3d-models/realistic-palm-tree-4-free-917c18d6b2d04d33950dea6e20bc074f) by Next Spring (https://sketchfab.com/NextSpring) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).

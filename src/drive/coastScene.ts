@@ -121,7 +121,6 @@ export class CoastScene {
   private reportElapsed = 0
   private animation = 0
   private disposed = false
-  private lastLateral = DRIVING_LANE
 
   static async create(
     container: HTMLElement,
@@ -216,7 +215,6 @@ export class CoastScene {
   reset(mode: DriveMode): void {
     this.driving.reset(mode)
     this.roadway.grid.visible = mode === 'lap'
-    this.lastLateral = DRIVING_LANE
     this.repositionCamera()
     this.onUpdate({ ...this.driving.state })
   }
@@ -359,9 +357,11 @@ export class CoastScene {
 
   private setChaseCameraTargets(): void {
     const { point, forward, right } = this.carFrame
-    this.cameraPosition.copy(point).addScaledVector(forward, -8.7).addScaledVector(right, 0.22)
+    const yaw = -this.driving.state.heading
+    this.cameraPosition.copy(forward).multiplyScalar(-8.7).addScaledVector(right, 0.22)
+      .applyAxisAngle(THREE.Object3D.DEFAULT_UP, yaw).add(point)
     this.cameraPosition.y += 3.54
-    this.cameraTarget.copy(point).addScaledVector(forward, 10)
+    this.cameraTarget.copy(forward).multiplyScalar(10).applyAxisAngle(THREE.Object3D.DEFAULT_UP, yaw).add(point)
     this.cameraTarget.y += 1.03
   }
 
@@ -416,9 +416,7 @@ export class CoastScene {
     }
     this.driving.update(dt, trafficAhead, trafficBehind)
     coastRoute.at(state.distance, this.carFrame, state.lateral)
-    const steering = dt > 0 ? (state.lateral - this.lastLateral) / dt : 0
-    this.lastLateral = state.lateral
-    this.player.pose(this.carFrame, state.speed, dt, state.speed < 0 ? -steering : steering)
+    this.player.pose(this.carFrame, state.speed, dt, state.heading)
     this.player.lights(this.timeOfDay === 'night', state.braking)
 
     for (const traffic of this.traffic) {
@@ -433,7 +431,7 @@ export class CoastScene {
       traffic.distance = coastRoute.wrap(traffic.distance + speed * direction * dt)
       coastRoute.at(traffic.distance, this.trafficFrame, traffic.lateral)
       if (traffic.speed < 0) this.trafficFrame.forward.negate()
-      traffic.car.pose(this.trafficFrame, speed, dt, 0)
+      traffic.car.pose(this.trafficFrame, speed, dt)
     }
 
     if (this.cameraMode === 'orbit') {

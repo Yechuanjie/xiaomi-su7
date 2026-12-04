@@ -74,7 +74,7 @@
 
         <aside v-if="ready" class="route-hud" aria-label="公路地图">
           <div class="route-heading"><span>环线地图</span><span class="map-compass">N <b aria-hidden="true">↗</b></span></div>
-          <CoastMap :distance="telemetry.distance" :lateral="telemetry.lateral" :progress="routeProgress" :lap="mode === 'lap'" :checkpoints="telemetry.checkpoints"></CoastMap>
+          <CoastMap :distance="telemetry.distance" :lateral="telemetry.lateral" :heading="telemetry.heading" :progress="routeProgress" :lap="mode === 'lap'" :checkpoints="telemetry.checkpoints"></CoastMap>
           <div class="route-progress"><span>路线进度</span><b>{{ Math.floor(routeProgress * 100) }}%</b></div>
         </aside>
 
@@ -206,7 +206,7 @@ const heldKeys = new Set<string>()
 const notice = ref('')
 const bestLap = ref(0)
 const telemetry = shallowRef<DriveSnapshot>({
-  distance: START_DISTANCE, lateral: DRIVING_LANE, speed: 0,
+  distance: START_DISTANCE, lateral: DRIVING_LANE, heading: 0, speed: 0,
   elapsed: 0, checkpoints: 0, lapComplete: false, braking: false
 })
 

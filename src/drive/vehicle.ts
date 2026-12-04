@@ -85,13 +85,13 @@ export class Vehicle {
     this.paint.needsUpdate = true
   }
 
-  pose(frame: RoadFrame, speed: number, delta: number, drift: number): void {
+  pose(frame: RoadFrame, speed: number, delta: number, heading = 0): void {
     const { forward, point } = frame
     this.object.position.copy(point)
     this.object.position.y += 0.035
     this.object.rotation.set(
-      -drift * 0.015,
-      Math.atan2(-forward.z, forward.x) - drift * 0.065,
+      0,
+      Math.atan2(-forward.z, forward.x) - heading,
       Math.asin(forward.y)
     )
     this.wheelAngle = (this.wheelAngle - speed * delta / WHEEL_RADIUS) % (Math.PI * 2)

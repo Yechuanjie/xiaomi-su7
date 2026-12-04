@@ -7,7 +7,7 @@ import { coastRoute, roadFrame } from '@/drive/route'
 import { coastX } from '@/drive/landscape'
 import { LAP_CHECKPOINTS } from '@/drive/driving'
 
-const props = defineProps<{ distance: number; lateral: number; progress: number; lap: boolean; checkpoints: number }>()
+const props = defineProps<{ distance: number; lateral: number; heading: number; progress: number; lap: boolean; checkpoints: number }>()
 const canvas = ref<HTMLCanvasElement>()
 const position = roadFrame()
 const northBound = Math.min(...coastRoute.points.map(point => point.z))
@@ -85,7 +85,7 @@ function draw() {
   const [x, y] = project(position.point.x, position.point.z)
   ctx.save()
   ctx.translate(x, y)
-  ctx.rotate(Math.atan2(position.forward.x, -position.forward.z))
+  ctx.rotate(Math.atan2(position.forward.x, -position.forward.z) + props.heading)
   ctx.strokeStyle = '#131a11'
   ctx.fillStyle = '#dcf783'
   ctx.lineWidth = 1.25
@@ -100,7 +100,7 @@ function draw() {
   ctx.restore()
 }
 
-watch(() => [props.distance, props.lateral, props.progress, props.lap, props.checkpoints], draw)
+watch(() => [props.distance, props.lateral, props.heading, props.progress, props.lap, props.checkpoints], draw)
 onMounted(() => {
   if (!canvas.value) return
   observer = new ResizeObserver(draw)
